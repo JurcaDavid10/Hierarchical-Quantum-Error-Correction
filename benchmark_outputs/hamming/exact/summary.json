@@ -1,0 +1,8 @@
+{
+  "model": "Independent bit flips, uniform four-bit messages, ideal codec",
+  "cases": 2048,
+  "probabilities": 503,
+  "max_absolute_error": 4.440892098500626e-16,
+  "ber_crossover_numeric": 0.21132486540532766,
+  "ber_crossover_analytic": 0.21132486540518713
+}
