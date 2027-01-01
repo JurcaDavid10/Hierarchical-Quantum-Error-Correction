@@ -1,0 +1,26 @@
+{
+  "confidence": 0.95,
+  "scope": "pointwise, one independent observation per transmission",
+  "paired_sign": "coded minus uncoded",
+  "source_sha256": {
+    "run.json": "9d7916996316c227f227e6eac46899fde7b0c293d24869bd594727f1c456c324",
+    "mask_counts.csv": "817f80b1f4dee28ae17a56170c66fd36c2eb5c5df78bda5883f333b8e2385b69",
+    "comparison.csv": "8b24c9435dacf4deb5c893bdd8b0fa681d8d5b50faaa8e99a621c7e49be0ce3f"
+  },
+  "source_seed": 42,
+  "total_trials": 11000000,
+  "trials_per_probability": 1000000,
+  "probabilities": 11,
+  "metric_intervals": 99,
+  "paired_intervals": 22,
+  "zero_event_rows": 9,
+  "outside_interval": {
+    "metrics": [
+      [
+        0.211,
+        "detected"
+      ]
+    ],
+    "paired": []
+  }
+}
