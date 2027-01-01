@@ -1,0 +1,37 @@
+{
+  "model": "Independent bit flips, ideal Hamming [7,4,3] codec",
+  "control": "Uncoded bits share the four data-position flips",
+  "seed": 42,
+  "rng": "PCG64, one uint64 seed per SeedSequence child in grid order",
+  "numpy_version": "2.6.0",
+  "grid": [
+    0.0,
+    0.0001,
+    0.001,
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.211,
+    0.212,
+    0.25,
+    0.5
+  ],
+  "point_seeds": [
+    16138347438539916964,
+    134183728835869882,
+    11601846009883706861,
+    3747978530954135749,
+    9900477637622965334,
+    661281422688282993,
+    3011106312394044631,
+    16176970332176372554,
+    165503670820534583,
+    6134032994440706937,
+    8557154790156791364
+  ],
+  "trials_per_probability": 1000000,
+  "total_trials": 11000000,
+  "batch_size": 65536,
+  "mask_order": "Left to right, codeword positions 1 through 7"
+}
