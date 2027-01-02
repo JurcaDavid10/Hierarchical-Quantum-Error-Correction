@@ -2,7 +2,9 @@
 
 HQEC studies how encoding affects information reliability and resource
 cost. The completed **classical Hamming [7,4,3] benchmark** establishes
-the baseline for the planned quantum Steane experiments.
+the baseline for the [Steane [[7,1,3]] implementation](docs/STEANE_CODE.md).
+The quantum tests encode half of a Bell pair and recover it after each
+of the 21 single-qubit Pauli errors with ideal syndrome information.
 
 At a 25% physical flip probability, Hamming coding reduces the probability
 of a wrong four-bit message from **68.36% to 55.51%**. The fraction of
@@ -15,9 +17,21 @@ Read the [classical benchmark guide](docs/HAMMING_BENCHMARKS.md) for a
 worked decoding example, the exact comparison and the experimental limits.
 The [figure guide](docs/HAMMING_FIGURES.md) explains the six plots.
 
-### Verify the saved results
+### Verify the quantum code
 
-After [installation](#7-installation), run the following from the repository root.
+After [installation](#7-installation), run the ideal Steane checks from
+the repository root.
+
+```bash
+python benchmarks/verify_steane.py
+```
+
+Qiskit and Stim simulate the encoder and inverse. The verifier obtains
+check eigenvalues from each simulator and compares the recovered joint
+state with the original Bell pair. The eighth qubit is a reference
+outside the code block.
+
+### Verify the classical results
 
 ```bash
 python benchmarks/verify_hamming.py
@@ -217,7 +231,8 @@ The classical tests check the binary matrices, all 16 messages and all
 128 error masks, analytical channel probabilities, simulation, uncertainty,
 figure contents and the saved benchmark files. The simulator tests cover
 Bell states, Pauli signs, qubit ordering and agreement between Qiskit
-and Stim on the tested circuits. Steane recovery remains a separate milestone.
+and Stim on the tested circuits. The Steane tests also check the code
+distance, logical phases, syndrome order and ideal single-error recovery.
 
 ## 9. Development environment
 
@@ -244,8 +259,8 @@ The initial development environment was validated on Apple Silicon.
 |---|---|---|
 | 1.0 | Project initialization and environment validation | Completed |
 | 2.0–2.8.8 | [Classical Hamming implementation and benchmarks](docs/HAMMING_BENCHMARKS.md) | Completed |
-| 3.0 | Quantum Steane code implementation | Next |
-| 4.0 | Quantum error injection and syndrome extraction | Planned |
+| 3.0 | [Steane encoder, inverse and ideal Pauli recovery](docs/STEANE_CODE.md) | Implemented |
+| 4.0 | Error injection and syndrome extraction circuits | Next |
 | 5.0 | Hierarchical Steane encoding | Planned |
 | 6.0 | Hierarchical decoding strategies | Planned |
 | 7.0 | Experimental noise analysis | Planned |
@@ -264,12 +279,16 @@ The initial development environment was validated on Apple Silicon.
 
 ## 12. Scope and limitations
 
-The current reliability results describe a classical binary symmetric
+The Hamming reliability results describe a classical binary symmetric
 channel with ideal encoding and decoding. The coded and uncoded cases
 transmit seven and four bits respectively for the same payload. The
 21.1325% crossover concerns the mean information-bit error rate for this
 model. Quantum logical error rates, circuit noise, fault-tolerance
 thresholds and hardware costs require separate experiments.
+
+The Steane checks assume perfect gates and access to exact stabilizer
+eigenvalues. Ancilla circuits, faulty measurements and repeated rounds
+of recovery are outside this baseline.
 
 ## Author
 
