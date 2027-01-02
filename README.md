@@ -31,6 +31,17 @@ check eigenvalues from each simulator and compares the recovered joint
 state with the original Bell pair. The eighth qubit is a reference
 outside the code block.
 
+### Check physical Pauli injection
+
+```bash
+python benchmarks/verify_pauli_injection.py
+```
+
+The [injection experiment](docs/PAULI_INJECTION.md) inserts physical
+Pauli gates into copies of the encoded circuit. It verifies all 211
+patterns of weight zero, one or two on each backend before recovery.
+Of the 189 two-qubit patterns, 63 share a syndrome with a single error.
+
 ### Verify the classical results
 
 ```bash
@@ -260,7 +271,9 @@ The initial development environment was validated on Apple Silicon.
 | 1.0 | Project initialization and environment validation | Completed |
 | 2.0–2.8.8 | [Classical Hamming implementation and benchmarks](docs/HAMMING_BENCHMARKS.md) | Completed |
 | 3.0 | [Steane encoder, inverse and ideal Pauli recovery](docs/STEANE_CODE.md) | Implemented |
-| 4.0 | Error injection and syndrome extraction circuits | Next |
+| 4.0 | Error injection and syndrome extraction circuits | In progress |
+| 4.1 | [Deterministic Pauli injection](docs/PAULI_INJECTION.md) | Implemented |
+| 4.2 | Ancilla-based stabilizer measurement | Next |
 | 5.0 | Hierarchical Steane encoding | Planned |
 | 6.0 | Hierarchical decoding strategies | Planned |
 | 7.0 | Experimental noise analysis | Planned |
