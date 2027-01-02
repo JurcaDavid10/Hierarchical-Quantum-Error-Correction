@@ -53,6 +53,17 @@ the six generators on a fresh copy of each prepared state. Qiskit and
 Stim each verify 1,266 readouts and the corresponding joint states of
 the seven data qubits, the Bell reference and the measured ancilla.
 
+### Extract a complete Steane syndrome
+
+```bash
+python benchmarks/verify_syndrome_extraction.py
+```
+
+The [six-bit extraction circuit](docs/SYNDROME_EXTRACTION.md) resets
+and reuses one ancilla on the same encoded block. The 211 error patterns
+produce all 64 possible syndromes. Both simulators check the joint state
+after every measurement, including intermediate states within a round.
+
 ### Verify the classical results
 
 ```bash
@@ -285,7 +296,8 @@ The initial development environment was validated on Apple Silicon.
 | 4.0 | Error injection and syndrome extraction circuits | In progress |
 | 4.1 | [Deterministic Pauli injection](docs/PAULI_INJECTION.md) | Implemented |
 | 4.2 | [Ancilla-based stabilizer measurement](docs/STABILIZER_MEASUREMENT.md) | Implemented |
-| 4.3 | Extract all six syndrome bits in one circuit | Next |
+| 4.3 | [Extract all six syndrome bits in one circuit](docs/SYNDROME_EXTRACTION.md) | Implemented |
+| 4.4 | Recover the encoded state using measured syndrome bits | Next |
 | 5.0 | Hierarchical Steane encoding | Planned |
 | 6.0 | Hierarchical decoding strategies | Planned |
 | 7.0 | Experimental noise analysis | Planned |
@@ -312,9 +324,9 @@ model. Quantum logical error rates, circuit noise, fault-tolerance
 thresholds and hardware costs require separate experiments.
 
 The Steane recovery baseline uses exact stabilizer eigenvalues.
-The separate ancilla experiment measures one generator per circuit
-with ideal gates, resets and readout. A complete extraction round,
-recovery driven by measured bits and tolerance to circuit faults
+The extraction experiments measure individual generators and complete
+six-bit syndromes with ideal gates, resets and readout. They stop before
+recovery. Feedback from measured bits and tolerance to circuit faults
 remain open.
 
 ## Author
