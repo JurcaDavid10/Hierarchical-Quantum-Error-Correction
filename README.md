@@ -42,6 +42,17 @@ Pauli gates into copies of the encoded circuit. It verifies all 211
 patterns of weight zero, one or two on each backend before recovery.
 Of the 189 two-qubit patterns, 63 share a syndrome with a single error.
 
+### Measure individual Steane stabilizers
+
+```bash
+python benchmarks/verify_stabilizer_measurement.py
+```
+
+The [ancilla circuits](docs/STABILIZER_MEASUREMENT.md) measure each of
+the six generators on a fresh copy of each prepared state. Qiskit and
+Stim each verify 1,266 readouts and the corresponding joint states of
+the seven data qubits, the Bell reference and the measured ancilla.
+
 ### Verify the classical results
 
 ```bash
@@ -273,7 +284,8 @@ The initial development environment was validated on Apple Silicon.
 | 3.0 | [Steane encoder, inverse and ideal Pauli recovery](docs/STEANE_CODE.md) | Implemented |
 | 4.0 | Error injection and syndrome extraction circuits | In progress |
 | 4.1 | [Deterministic Pauli injection](docs/PAULI_INJECTION.md) | Implemented |
-| 4.2 | Ancilla-based stabilizer measurement | Next |
+| 4.2 | [Ancilla-based stabilizer measurement](docs/STABILIZER_MEASUREMENT.md) | Implemented |
+| 4.3 | Extract all six syndrome bits in one circuit | Next |
 | 5.0 | Hierarchical Steane encoding | Planned |
 | 6.0 | Hierarchical decoding strategies | Planned |
 | 7.0 | Experimental noise analysis | Planned |
@@ -299,9 +311,11 @@ transmit seven and four bits respectively for the same payload. The
 model. Quantum logical error rates, circuit noise, fault-tolerance
 thresholds and hardware costs require separate experiments.
 
-The Steane checks assume perfect gates and access to exact stabilizer
-eigenvalues. Ancilla circuits, faulty measurements and repeated rounds
-of recovery are outside this baseline.
+The Steane recovery baseline uses exact stabilizer eigenvalues.
+The separate ancilla experiment measures one generator per circuit
+with ideal gates, resets and readout. A complete extraction round,
+recovery driven by measured bits and tolerance to circuit faults
+remain open.
 
 ## Author
 
