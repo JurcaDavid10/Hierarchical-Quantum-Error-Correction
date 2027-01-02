@@ -1,0 +1,47 @@
+{
+  "model": "Hamming [7,4,3] with independent flips and ideal decoding",
+  "source_sha256": {
+    "exact/error_weights.csv": "30366c58adb0a1180440af93c203c66cac87b91f6b82e665defe87210124e513",
+    "exact/channel_metrics.csv": "a4c0d46038d2ed0e8b60dc3edaccb9e37c4c58154852ce5290a65f52d1b7008d",
+    "uncertainty/intervals.csv": "9fbda30d5da5305f34a43d159e59b5680fa41c5152707eee501b5c45420e8c79",
+    "uncertainty/paired_differences.csv": "d281fa9b5d510cf636507858540d62e640305857979a9d33a9f142d83dd49dd4",
+    "exact/summary.json": "9b816690353f1a2a20bf042f2c718d09e59787eae394e60cbb89c7698f9bdb40",
+    "uncertainty/summary.json": "c201b8921f6568b61d6fde71838fb99baddf2084f7626c84b6fbc69caa5808dc",
+    "monte_carlo/run.json": "9d7916996316c227f227e6eac46899fde7b0c293d24869bd594727f1c456c324",
+    "monte_carlo/mask_counts.csv": "817f80b1f4dee28ae17a56170c66fd36c2eb5c5df78bda5883f333b8e2385b69",
+    "monte_carlo/comparison.csv": "8b24c9435dacf4deb5c893bdd8b0fa681d8d5b50faaa8e99a621c7e49be0ce3f"
+  },
+  "output_sha256": {
+    "01_error_weights.png": "dcffe2588a787461f155430635bfa0a9667fbc2e7ae11f0b8fee11b2e4aa065b",
+    "01_error_weights.pdf": "5951d13ae7fd69a6aa6ae2df161a5de3a287e6922fd7fe983eb59a6d1e391080",
+    "02_message_failure.png": "29ba1a89c22e1ad9cdbb3cd1965db3a61cb0afc437874f99f5d826d1f6c628e6",
+    "02_message_failure.pdf": "394ce10ca7938237c8392edc9dbd4051537a66b05473743da12d912a89cb17dd",
+    "03_bit_error_rate.png": "af5ee7692a4addcfe30d51d9a504f913654d1d8b892788737bdf634a483b41f4",
+    "03_bit_error_rate.pdf": "01317f3f3dc3f044846d87677f3d65dbbf9b764d13636de137d96eab35a3edf5",
+    "04_error_classes.png": "55e0695d70f17f396abf498631b054846680f24659348abf84693b041a74ac2d",
+    "04_error_classes.pdf": "22c467ebde6b0ba1b214f90b5010f2ae4d6a285169d4f1cd4a755c22f0c7d936",
+    "05_monte_carlo.png": "e3ef4ca2c3d60866b278324b69a30082b145b5e762c9ede42ec49f5b20b7abda",
+    "05_monte_carlo.pdf": "e6f13dfb02c638f2f869ab1ff83eed46bcd88a03dea1b9c1014ab84caa183cb2",
+    "06_paired_differences.png": "d865b207f0c53a0e184d580496ce94bb079a207b141cafe8f4d4da613298698d",
+    "06_paired_differences.pdf": "238db37b90936e84fa301da878df61bec2d34a391f124ffb55e34d9e0a50b857"
+  },
+  "figure_count": 6,
+  "png_dpi": 300,
+  "matplotlib_version": "3.11.2",
+  "ber_crossover_analytic": 0.21132486540518713,
+  "source_seed": 42,
+  "total_trials": 11000000,
+  "trials_per_probability": 1000000,
+  "pointwise_confidence": 0.95,
+  "outside_interval": {
+    "metrics": [
+      [
+        0.211,
+        "detected"
+      ]
+    ],
+    "paired": []
+  },
+  "metric_intervals": 99,
+  "paired_intervals": 22
+}
