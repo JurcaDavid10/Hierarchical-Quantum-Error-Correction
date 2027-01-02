@@ -1,11 +1,32 @@
 # Hierarchical Quantum Error Correction (HQEC)
 
-Implementation and experimental evaluation of hierarchical quantum
-error correction using concatenated Steane codes.
+HQEC studies how encoding affects information reliability and resource
+cost. The completed **classical Hamming [7,4,3] benchmark** establishes
+the baseline for the planned quantum Steane experiments.
 
-The project investigates how multiple levels of quantum error correction
-influence logical information reliability, decoding performance and
-computational resource overhead.
+At a 25% physical flip probability, Hamming coding reduces the probability
+of a wrong four-bit message from **68.36% to 55.51%**. The fraction of
+incorrect data bits rises from **25.00% to 26.17%**. The remaining failed
+messages contain more wrong bits on average.
+
+![The information-bit error curves cross at 21.1325% physical noise. The signed difference changes from negative to positive.](figures/hamming/03_bit_error_rate.png)
+
+Read the [classical benchmark guide](docs/HAMMING_BENCHMARKS.md) for a
+worked decoding example, the exact comparison and the experimental limits.
+The [figure guide](docs/HAMMING_FIGURES.md) explains the six plots.
+
+### Verify the saved results
+
+After [installation](#7-installation), run the following from the repository root.
+
+```bash
+python benchmarks/verify_hamming.py
+```
+
+The command checks the nine benchmark inputs and twelve figure exports,
+recomputes the exact and statistical checks in temporary storage and
+prints a JSON summary. Add `--replay` to repeat the 11 million transmissions
+and compare all sampled mask counts. Both modes preserve the archived files.
 
 ## 1. Research motivation
 
@@ -185,29 +206,18 @@ python -m pytest -v
 Check code quality and formatting.
 
 ```bash
-python -m ruff check src tests
+python -m ruff check src tests benchmarks
 
-python -m ruff format --check src tests
+python -m ruff format --check src tests benchmarks
 ```
 
-### Initial environment validation
+### What the tests cover
 
-The initial validation suite covers the following functionality.
-
-- HQEC package imports
-- Analytical Bell state preparation
-- Pauli error signatures
-- Stabilizer expectation values
-- Cross-simulator statevector agreement
-- Global phase equivalence
-- Qubit ordering conventions
-
-| Validation | Result |
-|---|---|
-| Automated tests | 11 passed |
-| Dependency consistency | Passed |
-| Static analysis | Passed |
-| Qiskit and Stim agreement | Passed for tested circuits |
+The classical tests check the binary matrices, all 16 messages and all
+128 error masks, analytical channel probabilities, simulation, uncertainty,
+figure contents and the saved benchmark files. The simulator tests cover
+Bell states, Pauli signs, qubit ordering and agreement between Qiskit
+and Stim on the tested circuits. Steane recovery remains a separate milestone.
 
 ## 9. Development environment
 
@@ -233,46 +243,33 @@ The initial development environment was validated on Apple Silicon.
 | Milestone | Objective | Status |
 |---|---|---|
 | 1.0 | Project initialization and environment validation | Completed |
-| 2.0 | Classical Hamming code implementation | Planned |
-| 3.0 | Quantum Steane code implementation | Planned |
+| 2.0–2.8.8 | [Classical Hamming implementation and benchmarks](docs/HAMMING_BENCHMARKS.md) | Completed |
+| 3.0 | Quantum Steane code implementation | Next |
 | 4.0 | Quantum error injection and syndrome extraction | Planned |
 | 5.0 | Hierarchical Steane encoding | Planned |
 | 6.0 | Hierarchical decoding strategies | Planned |
 | 7.0 | Experimental noise analysis | Planned |
 | 8.0 | Performance and resource overhead analysis | Planned |
-| 9.0 | Experiment tracking and scientific visualization | Planned |
+| 9.0 | Project-wide experiment tracking and scientific visualization | Planned |
 | 10.0 | Academic report and presentation | Planned |
 
 ## 11. Reproducibility
 
-The project follows an incremental experimental methodology.
-
-Each implementation milestone will include appropriate automated
-correctness tests, explicit assumptions and documented limitations.
-
-Experimental configurations, random seeds, dependency versions
-and relevant computational resource measurements will be preserved
-where applicable.
-
-Deterministic validation and probabilistic experiments will be
-reported separately.
+| Reproduction step | Evidence and instructions |
+| --- | --- |
+| Check the classical code and analytical model | [Benchmark guide](docs/HAMMING_BENCHMARKS.md) · [Exact tables](benchmark_outputs/hamming/exact/) |
+| Replay the seeded simulation | [Sampling method](docs/HAMMING_MONTE_CARLO.md) · [Mask counts and estimates](benchmark_outputs/hamming/monte_carlo/) |
+| Interpret pointwise intervals | [Uncertainty methods](docs/HAMMING_UNCERTAINTY.md) · [Interval tables](benchmark_outputs/hamming/uncertainty/) |
+| Inspect or reproduce the figures | [Plotting instructions](docs/HAMMING_FIGURES.md) · [PNG and PDF files](figures/hamming/) · [Checksums](figures/hamming/manifest.json) |
 
 ## 12. Scope and limitations
 
-The current repository establishes the development environment
-and validates fundamental quantum simulation operations.
-
-The initial scientific investigation will focus on simulated
-quantum memory under explicitly defined error models.
-
-Ideal encoding, syndrome extraction and recovery assumptions
-will be identified separately from circuit-level noise models.
-
-Quantum memory simulations alone do not establish fault-tolerant
-computational thresholds or real quantum hardware performance.
-
-Implementation-specific experimental results will be added
-following independent validation.
+The current reliability results describe a classical binary symmetric
+channel with ideal encoding and decoding. The coded and uncoded cases
+transmit seven and four bits respectively for the same payload. The
+21.1325% crossover concerns the mean information-bit error rate for this
+model. Quantum logical error rates, circuit noise, fault-tolerance
+thresholds and hardware costs require separate experiments.
 
 ## Author
 
